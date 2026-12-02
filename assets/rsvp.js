@@ -1,15 +1,14 @@
-// Event RSVP form in the home page Events section.
+// Grand Opening RSVP form in the home page Events section.
 //
-// Sends RSVPs to the same Google Apps Script web app as the "Join the P6
-// Community" popup (subscribe.js). The extra form=rsvp field tells the script
-// to write the row to the "RSVPs" tab instead of "Subscribers"
-// (see /google-apps-script/p6-subscribers.gs).
+// Works like the "Join the P6 Community" popup (subscribe.js), but sends to its
+// own Google Apps Script web app, which writes each RSVP to the
+// "Grand opening RSVP" Google Sheet and emails the guest a welcome letter
+// (see /google-apps-script/grand-opening-rsvp.gs).
 
 (function () {
-  // Same /exec URL as SHEET_URL in subscribe.js. Keep the two in step if the
-  // script is ever redeployed under a new URL.
-  const SHEET_URL =
-    "https://script.google.com/macros/s/AKfycbwvNaYHF3QHWHj-iwsjxVPB8JNp3ex3_ilvKI3b2laVKfSvyCRK0HMtnMtkiWwimWjE/exec";
+  // Paste the "Grand opening RSVP" Apps Script "Web app URL" (ends in /exec)
+  // here. Until it is set, the form shows a message instead of sending.
+  const RSVP_URL = "";
 
   document.querySelectorAll(".js-rsvp").forEach((form) => {
     const box = form.closest(".ev-rsvp");
@@ -20,17 +19,22 @@
       // Stop the browser's normal submit (which would leave the page) and
       // send the data in the background with fetch instead.
       event.preventDefault();
+      if (!RSVP_URL) {
+        status.textContent = "RSVPs are not connected yet.";
+        status.classList.add("error");
+        return;
+      }
+
       submitBtn.disabled = true;
       status.textContent = "Saving your spot…";
       status.classList.remove("error");
 
       const data = new URLSearchParams(new FormData(form));
-      data.set("form", "rsvp");
       data.set("page", location.pathname);
 
       try {
         // URL encoded body = a "simple" request, so no CORS preflight to Google.
-        const res = await fetch(SHEET_URL, { method: "POST", body: data });
+        const res = await fetch(RSVP_URL, { method: "POST", body: data });
         const result = await res.json().catch(() => ({}));
         if (!res.ok || !result.ok) throw new Error(result.error || `HTTP ${res.status}`);
 
