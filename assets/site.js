@@ -118,3 +118,28 @@
     t[0].parentNode.replaceChild(frag, t[0]);
   });
 })();
+
+// Footer "LEGAL" dropdown. It is a native <details> element, so the browser
+// already opens and closes it when "LEGAL" is clicked. This only adds the two
+// things a menu is expected to do that <details> doesn't: close when you click
+// anywhere else on the page, and close when you press Escape.
+(function(){
+  var menus = document.querySelectorAll('.legal-menu');
+  if (!menus.length) return;
+  document.addEventListener('click', function(event){
+    menus.forEach(function(menu){
+      // contains() is true when the click landed inside this menu, so only
+      // clicks outside it close it.
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+  });
+  document.addEventListener('keydown', function(event){
+    if (event.key !== 'Escape') return;
+    menus.forEach(function(menu){
+      if (!menu.open) return;
+      menu.open = false;
+      // Put keyboard focus back on "LEGAL" so the user isn't dropped at the top of the page.
+      menu.querySelector('summary').focus();
+    });
+  });
+})();
