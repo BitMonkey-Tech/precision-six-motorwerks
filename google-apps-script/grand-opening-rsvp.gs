@@ -34,6 +34,9 @@ const RSVP_EMAIL = {
   subject: 'Welcome to the P6 Community | You’re Invited to Our Grand Opening',
   fromName: 'Joe Russo, Precision Six Motorwerks',
   replyTo: 'info@precisionsixmotorwerks.com',
+  // The flyer is loaded from the website. JPG rather than WebP, since some
+  // email apps (Outlook) can't show WebP images.
+  flyerUrl: 'https://precisionsixmotorwerks.com/images/events/grand-opening-2026.jpg',
 };
 
 // Run once by hand (step 4) to name the tab and add the header row.
@@ -104,6 +107,7 @@ function sendRsvpEmail(to, firstName) {
 
   // Plain text version, for email apps that don't show HTML.
   const text = ['Dear ' + name + ','].concat(paragraphs, [
+    'Grand Opening flyer: ' + RSVP_EMAIL.flyerUrl,
     closing,
     signature.join('\n'),
   ]).join('\n\n');
@@ -114,6 +118,10 @@ function sendRsvpEmail(to, firstName) {
     '<div style="max-width:600px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#1a1a1a">' +
     p('Dear ' + name + ',') +
     paragraphs.map(p).join('') +
+    // The flyer, centered, linking to the full size image. width="480" is
+    // for Outlook, which ignores the max-width in the style.
+    '<p style="margin:24px 0;text-align:center"><a href="' + RSVP_EMAIL.flyerUrl + '">' +
+    '<img src="' + RSVP_EMAIL.flyerUrl + '" width="480" alt="Precision Six Motorwerks Grand Opening, Sunday, December 13, 2026, 11 AM to 2 PM, 14231 Jetport Loop West #8, Fort Myers" style="display:block;margin:0 auto;width:100%;max-width:480px;height:auto;border:0"></a></p>' +
     p(closing) +
     '<p style="margin:0">' + signature.map(escapeHtml).join('<br>') + '</p>' +
     '</div>';
