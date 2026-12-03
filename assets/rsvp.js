@@ -8,7 +8,8 @@
 (function () {
   // Paste the "Grand opening RSVP" Apps Script "Web app URL" (ends in /exec)
   // here. Until it is set, the form shows a message instead of sending.
-  const RSVP_URL = "";
+  const RSVP_URL =
+    "https://script.google.com/macros/s/AKfycbwxNnAmFyw5UhXHO64hU-vrpy-EuoRT9nRqWLBRIU6wc0eASL1C-R4TjulIHIPudh6V/exec";
 
   document.querySelectorAll(".js-rsvp").forEach((form) => {
     const box = form.closest(".ev-rsvp");
