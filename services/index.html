@@ -151,7 +151,11 @@
     <div class="mx-auto max-w-[1400px] px-6 md:px-10" style="padding-top:72px;padding-bottom:72px;text-align:center">
       <span class="font-label text-sm tracking-[0.22em]" style="color:#e0523f">RETAIL PARTNERS</span>
       <h2 id="partners-heading" class="mt-4 font-display text-2xl text-white sm:text-3xl"><span class="slant">Proud</span> <span class="slant">Certified</span> <span class="slant">Retailer</span></h2>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:48px;margin-top:40px">
+      <!-- One row only: nowrap keeps every logo on a single line, overflow-x:auto adds a horizontal scrollbar when they don't all fit,
+           and flex:0 0 auto stops logos from shrinking. "safe center" centers the row when it fits but starts at the left edge when it
+           overflows (plain center would cut off the first logo where you can't scroll to it). -->
+      <style>.partner-row{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;justify-content:safe center;gap:48px;margin-top:40px;overflow-x:auto;padding-bottom:12px;scrollbar-width:thin}.partner-row>*{flex:0 0 auto}</style>
+      <div class="partner-row">
         <!-- target="_blank" opens the partner site in a new tab; rel="noopener" stops that tab from controlling this page -->
         <!-- Even spacing: every logo file is cropped tight to its visible edges (no empty margin baked into the image),
              so the 48px flex gap above is the real visible gap between every pair. Keep new logos cropped the same way. -->
@@ -167,6 +171,10 @@
         <a href="https://www.thesimempire.com/" target="_blank" rel="noopener" aria-label="The Sim Empire (opens in a new tab)"><img src="/images/partners/sim-empire.avif" alt="The Sim Empire" width="420" height="260" loading="lazy" style="height:72px;width:auto;display:block" /></a>
         <!-- Tall shield crest, so it gets a bit more height than the wide wordmarks to read at a similar size -->
         <a href="https://paradiseregion.com/" target="_blank" rel="noopener" aria-label="Paradise Region Gruppe (opens in a new tab)"><img src="/images/partners/paradise-region-gruppe.webp" alt="Paradise Region Gruppe" width="125" height="160" loading="lazy" style="height:88px;width:auto;display:block" /></a>
+        <!-- Black logo on a dark band would vanish, so it sits on a white oval. The oval is a wrapper div (background + padding + border-radius:50%)
+             rather than styles on the img: rounding an img also clips the picture itself, which would cut off the corners of the logo text.
+             No link yet: add an <a href> around it once we have their website address. -->
+        <div style="background:#fff;border-radius:50%;padding:17px 24px"><img src="/images/partners/shaughnessy-overland-express.png" alt="Shaughnessy Overland Express, Fine Vehicle Transport" width="640" height="447" loading="lazy" style="height:78px;width:auto;display:block" /></div>
       </div>
     </div>
   </section>
